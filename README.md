@@ -114,9 +114,3 @@ DELETE /api/orders/1
 ```
 
 Returns HTTP 204 No Content when the order is cancelled successfully.
-
-## Assignment context
-
-This repository is the starting Gradle-based application for a build-system migration assessment. Candidates are expected to migrate the project from Gradle to Bazel while preserving the application's behavior and API contracts.
-
-The code intentionally remains focused on a realistic Spring Boot service without introducing external infrastructure or advanced distributed-system concerns.
