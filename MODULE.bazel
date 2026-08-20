@@ -1,0 +1,29 @@
+module(
+    name = "order_management_service",
+    version = "0.1.0",
+    compatibility_level = 1,
+)
+
+bazel_dep(name = "rules_java", version = "8.10.0")
+bazel_dep(name = "rules_jvm_external", version = "6.6")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+
+maven.install(
+    name = "maven",
+    artifacts = [
+        "org.springframework.boot:spring-boot-starter-web:3.3.3",
+        "org.springframework.boot:spring-boot-starter-validation:3.3.3",
+        "org.springframework.boot:spring-boot-starter-jdbc:3.3.3",
+        "org.apache.commons:commons-lang3:3.17.0",
+        "com.h2database:h2:2.2.224",
+        "org.springframework.boot:spring-boot-starter-test:3.3.3",
+        "org.junit.jupiter:junit-jupiter:5.10.3",
+        "org.junit.platform:junit-platform-console:1.10.3",
+        "org.junit.platform:junit-platform-launcher:1.10.3",
+    ],
+    fetch_sources = False,
+    repositories = ["https://repo1.maven.org/maven2"],
+)
+
+use_repo(maven, "maven")

@@ -25,22 +25,22 @@ The project intentionally uses the Gradle Wrapper, so there is no requirement to
 
 ## Running the application
 
-Use the wrapper script from a macOS shell:
+Use Bazel to run the application from a macOS shell:
 
 ```bash
-./gradlew bootRun
+bazel run //:order_management_service
 ```
 
 ## Running tests
 
 ```bash
-./gradlew test
+bazel test //:order_management_service_tests
 ```
 
 ## Building the application
 
 ```bash
-./gradlew clean build
+bazel build //:order_management_service
 ```
 
 ## API documentation
